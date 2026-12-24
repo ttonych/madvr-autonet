@@ -16,6 +16,7 @@ dist/
 *.log
 *.zip
 *.whl
+*.pyz
 captures/
 backups/
 .env

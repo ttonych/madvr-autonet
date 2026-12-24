@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "madvr-autonet"
-version = "0.1.0"
-description = "Read and safely edit local madVR Build 210 settings from Python"
+version = "0.2.0"
+description = "Python library and optional terminal editor for local madVR Build 210 settings"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -17,13 +17,21 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.optional-dependencies]
+tui = ["prompt_toolkit==3.0.52"]
+
+[project.scripts]
+madvr-tui = "madvr_tui:main"
+
 [tool.setuptools]
-packages = ["madvr_autonet"]
-package-dir = {"" = "src"}
+packages = ["madvr_autonet", "madvr_autonet.docs"]
+py-modules = ["madvr_tui"]
+package-dir = {"" = "src", "madvr_autonet.docs" = "docs"}
 include-package-data = false
 
 [tool.setuptools.package-data]
 madvr_autonet = ["py.typed"]
+"madvr_autonet.docs" = ["MADVR_AUTONET_SETTINGS.md"]
 
 [tool.ruff]
 line-length = 110

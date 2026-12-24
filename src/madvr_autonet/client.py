@@ -49,6 +49,11 @@ class Client:
         return not self._write
 
     @property
+    def undo_changes(self) -> tuple[Change, ...]:
+        """The last reversible batch, in its original direction, for a confirmation dialog."""
+        return self._undo[1] if self._undo else ()
+
+    @property
     def last_backup(self) -> Path | None:
         """Directory of the last verified pre-write backup, never set in demo mode."""
         return self._last_backup

@@ -16,5 +16,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
-      - run: python -m unittest discover -s tests -v
       - run: python examples/preset.py
+      - run: python -m madvr_tui --demo --inspect hdrNits
+      - run: python -m pip install ".[tui]"
+      - run: python -m unittest discover -s tests -v
+      - run: python build_tui.py
+      - run: python -I -S dist/madvr_tui.pyz --demo --inspect hdrNits
