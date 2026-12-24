@@ -1,0 +1,4 @@
+include README.md README.ru.md
+recursive-include examples *.py
+recursive-include tests test_*.py
+global-exclude *.bin *.dll *.ax *.exe *.log *.py[cod]

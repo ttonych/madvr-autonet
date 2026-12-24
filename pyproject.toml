@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "madvr-autonet"
+version = "0.1.0"
+description = "Read and safely edit local madVR Build 210 settings from Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["madvr", "autonet", "hdr", "windows"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[tool.setuptools]
+packages = ["madvr_autonet"]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+madvr_autonet = ["py.typed"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
