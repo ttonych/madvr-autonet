@@ -1,4 +1,4 @@
-include README.md README.ru.md build_tui.py
+include README.md README.ru.md README.en.md build_tui.py
 recursive-include docs *.md
 recursive-include examples *.py
 recursive-include tests test_*.py
